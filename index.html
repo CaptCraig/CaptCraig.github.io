@@ -124,6 +124,7 @@
     display: block; width: 100%;
     border-bottom: 1px solid var(--line);
   }
+  .cats-live { border: 0; pointer-events: none; background: #1a1d22; }
   .body { padding: 16px 18px 20px; flex: 1; display: flex; flex-direction: column; }
   .body h2 {
     font-family: "Fraunces", Georgia, serif;
@@ -355,16 +356,10 @@
     </a>
     <!-- ===== Cats ===== -->
     <a class="card" href="/cats/">
-      <svg class="pic" viewBox="0 0 320 200" role="img" aria-label="Three glowing catenary curves with the word Cats in gold handwriting, and the caption: Treat your cortex with 3D sheets.">
-        <rect width="320" height="200" fill="#1a1d22"/>
-        <image href="cats-card.jpg" x="0" y="0" width="320" height="200" preserveAspectRatio="xMidYMid slice"/>
-        <rect x="10" y="120" width="300" height="70" rx="10" fill="#0e1d30" fill-opacity=".8" stroke="#c9973f" stroke-opacity=".55"/>
-        <text x="24" y="150" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="16.5" fill="#f4efe3">Treat your cortex</text>
-        <text x="24" y="174" font-family="Source Sans 3, system-ui, sans-serif" font-weight="600" font-size="13.5" fill="#e0b45c">with 3D sheets!</text>
-      </svg>
+      <iframe class="pic cats-live" src="/cats/#card" title="Cats — live preview" loading="lazy" scrolling="no" tabindex="-1" aria-label="Animated preview: a viewpoint circles three glowing catenary curves, winking gold when a sightline pierces all three."></iframe>
       <div class="body">
         <h2>Cats</h2>
-        <p>Find the sightline that pierces three hanging curves.</p>
+        <p>Treat your cortex &#8212; sail the 3D sheets!</p>
         <div class="go">Explore &#8594;</div>
       </div>
     </a>
@@ -417,5 +412,14 @@
 
 <!-- Visit counter (GoatCounter: no cookies, no personal data; localhost is not counted) -->
 <script data-goatcounter="https://captcraig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  /* pause the Cats live card when it scrolls out of view */
+  (function(){
+    var f=document.querySelector('iframe.cats-live');
+    if(!f||!('IntersectionObserver' in window)) return;
+    function tell(v){ try{ f.contentWindow && f.contentWindow.postMessage({cats: v?'play':'pause'}, '*'); }catch(e){} }
+    new IntersectionObserver(function(es){ tell(es[0].isIntersecting); }, {threshold:0.05}).observe(f);
+  })();
+</script>
 </body>
 </html>
