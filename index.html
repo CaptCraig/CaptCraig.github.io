@@ -125,6 +125,7 @@
     border-bottom: 1px solid var(--line);
   }
   .cats-live { border: 0; pointer-events: none; background: #1a1d22; }
+  .akm-live { border: 0; pointer-events: none; background: #0f2f4d; }
   .body { padding: 16px 18px 20px; flex: 1; display: flex; flex-direction: column; }
   .body h2 {
     font-family: "Fraunces", Georgia, serif;
@@ -365,6 +366,16 @@
     </a>
 
 
+    <!-- ===== Antikythera mechanism ===== -->
+    <a class="card" href="/akm/">
+      <iframe class="pic akm-live" src="/akm/?v=1.0#card" title="Antikythera mechanism — live preview" loading="lazy" scrolling="no" tabindex="-1" aria-label="Animated preview: the gear trains of the Antikythera mechanism, laid out flat on blue drafting paper, turning as the crank advances the date."></iframe>
+      <div class="body">
+        <h2>Antikythera mechanism</h2>
+        <p>Turn the crank of a 2,000-year-old Greek computer to any date.</p>
+        <div class="go">Explore &#8594;</div>
+      </div>
+    </a>
+
     <!-- ===== Predator &amp; Prey ===== -->
     <a class="card" href="/pp/">
       <svg class="pic" viewBox="0 0 320 200" role="img" aria-label="Rabbits grazing a patchy meadow while foxes hunt them, with the caption: Watch the populations boom and crash in turn. Try Too many foxes!">
@@ -413,12 +424,14 @@
 <!-- Visit counter (GoatCounter: no cookies, no personal data; localhost is not counted) -->
 <script data-goatcounter="https://captcraig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-  /* pause the Cats live card when it scrolls out of view */
+  /* pause the Cats and Antikythera live cards when they scroll out of view */
   (function(){
-    var f=document.querySelector('iframe.cats-live');
-    if(!f||!('IntersectionObserver' in window)) return;
-    function tell(v){ try{ f.contentWindow && f.contentWindow.postMessage({cats: v?'play':'pause'}, '*'); }catch(e){} }
-    new IntersectionObserver(function(es){ tell(es[0].isIntersecting); }, {threshold:0.05}).observe(f);
+    if(!('IntersectionObserver' in window)) return;
+    [['iframe.cats-live','cats'],['iframe.akm-live','akm']].forEach(function(p){
+      var f=document.querySelector(p[0]); if(!f) return;
+      function tell(v){ try{ var m={}; m[p[1]]=v?'play':'pause'; f.contentWindow && f.contentWindow.postMessage(m, '*'); }catch(e){} }
+      new IntersectionObserver(function(es){ tell(es[0].isIntersecting); }, {threshold:0.05}).observe(f);
+    });
   })();
 </script>
 </body>
