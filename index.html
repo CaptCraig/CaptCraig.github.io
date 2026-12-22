@@ -125,6 +125,7 @@
     border-bottom: 1px solid var(--line);
   }
   .cats-live { border: 0; pointer-events: none; background: #1a1d22; }
+  .milkyway-live { border: 0; pointer-events: none; background: #0c0914; }
   .akm-live { border: 0; pointer-events: none; background: #0f2f4d; }
   .body { padding: 16px 18px 20px; flex: 1; display: flex; flex-direction: column; }
   .body h2 {
@@ -376,6 +377,16 @@
       </div>
     </a>
 
+    <!-- ===== 3D Milky Way map ===== -->
+    <a class="card" href="/milkyway/">
+      <iframe class="pic milkyway-live" src="/milkyway/card.html?v=1.0" title="3D Milky Way map — live preview" loading="lazy" scrolling="no" tabindex="-1" aria-label="Animated preview: the Milky Way slowly turning, with its spiral arms and star clusters."></iframe>
+      <div class="body">
+        <h2>3D Milky Way Map</h2>
+        <p>Fly from the Sun to Andromeda through real star maps.</p>
+        <div class="go">Explore &#8594;</div>
+      </div>
+    </a>
+
     <!-- ===== Predator &amp; Prey ===== -->
     <a class="card" href="/pp/">
       <svg class="pic" viewBox="0 0 320 200" role="img" aria-label="Rabbits grazing a patchy meadow while foxes hunt them, with the caption: Watch the populations boom and crash in turn. Try Too many foxes!">
@@ -424,10 +435,10 @@
 <!-- Visit counter (GoatCounter: no cookies, no personal data; localhost is not counted) -->
 <script data-goatcounter="https://captcraig.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-  /* pause the Cats and Antikythera live cards when they scroll out of view */
+  /* pause the Cats, Antikythera and Milky Way live cards when they scroll out of view */
   (function(){
     if(!('IntersectionObserver' in window)) return;
-    [['iframe.cats-live','cats'],['iframe.akm-live','akm']].forEach(function(p){
+    [['iframe.cats-live','cats'],['iframe.akm-live','akm'],['iframe.milkyway-live','milkyway']].forEach(function(p){
       var f=document.querySelector(p[0]); if(!f) return;
       function tell(v){ try{ var m={}; m[p[1]]=v?'play':'pause'; f.contentWindow && f.contentWindow.postMessage(m, '*'); }catch(e){} }
       new IntersectionObserver(function(es){ tell(es[0].isIntersecting); }, {threshold:0.05}).observe(f);
